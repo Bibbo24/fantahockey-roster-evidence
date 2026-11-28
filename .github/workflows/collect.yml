@@ -2,7 +2,7 @@ name: Public EP movement evidence
 on:
   workflow_dispatch:
   schedule:
-    - cron: '43 * * * *'
+    - cron: '7,22,37,52 * * * *'
   push:
     paths: ['collect.py', 'publish.py', 'clubs.json', 'test_collect.py', '.github/workflows/collect.yml']
 permissions:

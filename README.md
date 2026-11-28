@@ -14,3 +14,5 @@ times; failed or stale sources cannot become fresh evidence. Rumours, future
 moves and uncorroborated identities do not authorize roster changes.
 
 Source: https://www.eliteprospects.com/rss-feeds
+
+Collection is scheduled at minutes 7, 22, 37 and 52 each hour to tolerate delayed GitHub scheduling. The receiving site retries independently every 15 minutes; source timestamps and expiry remain strict. Schedules are best effort and never make failed acquisitions fresh.
