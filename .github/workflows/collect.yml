@@ -1,9 +1,10 @@
 name: Public EP movement evidence
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '43 * * * *'
   push:
     paths: ['collect.py', 'publish.py', 'clubs.json', 'test_collect.py', '.github/workflows/collect.yml']
-  # Enable schedule only after real collection, outbound delivery and protected-data audit.
 permissions:
   contents: read
 concurrency:
