@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: '7,22,37,52 * * * *'
   push:
-    paths: ['collect.py', 'publish.py', 'clubs.json', 'test_collect.py', '.github/workflows/collect.yml']
+    paths: ['README.md', 'collect.py', 'publish.py', 'clubs.json', 'test_collect.py', '.github/workflows/collect.yml']
 permissions:
   contents: read
 concurrency:
