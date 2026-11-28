@@ -1,0 +1,35 @@
+name: Public EP movement evidence
+on:
+  workflow_dispatch:
+  push:
+    paths: ['collect.py', 'publish.py', 'clubs.json', 'test_collect.py', '.github/workflows/collect.yml']
+  # Enable schedule only after real collection, outbound delivery and protected-data audit.
+permissions:
+  contents: read
+concurrency:
+  group: public-ep-evidence
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Test public collector
+        run: python3 -m unittest discover -p 'test_*.py'
+      - name: Read fourteen feeds
+        id: read
+        continue-on-error: true
+        run: python3 collect.py --output "$RUNNER_TEMP/evidence.json"
+      - name: Publish successful acquisitions without credentials or site data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVIDENCE_FILE: ${{ runner.temp }}/evidence.json
+        run: python3 publish.py
+      - name: Report degraded acquisition
+        if: steps.read.outcome != 'success'
+        run: exit 1
