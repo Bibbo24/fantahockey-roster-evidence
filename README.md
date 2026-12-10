@@ -17,4 +17,4 @@ Source: https://www.eliteprospects.com/rss-feeds
 
 Collection is scheduled at minutes 7, 22, 37 and 52 each hour to tolerate delayed GitHub scheduling. The receiving site retries independently every 15 minutes; source timestamps and expiry remain strict. Schedules are best effort and never make failed acquisitions fresh.
 
-<!-- fh-ep-watchdog: 2026-12-10T17:15:03+00:00 -->
+<!-- fh-ep-watchdog: 2026-12-10T18:00:04+00:00 -->
