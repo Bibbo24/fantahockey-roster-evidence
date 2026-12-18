@@ -13,12 +13,24 @@ def read(url, headers=None):
             raise ValueError('Unexpected response size/status')
         return body.decode('utf-8')
 
+def read_with_retry(url):
+    for attempt in range(2):
+        try:
+            return read(url)
+        except urllib.error.HTTPError as exc:
+            if attempt or exc.code not in (408, 500, 502, 503, 504):
+                raise
+        except OSError:
+            if attempt:
+                raise
+        time.sleep(3)
+
 def collect_club(pair):
     club_id, club = pair
     url = f"https://www.eliteprospects.com/rss/team/{club_id}/{club['slug']}/transactions"
     checked = int(time.time())
     try:
-        rss = read(url)
+        rss = read_with_retry(url)
         if '<!DOCTYPE' in rss.upper() or '<!ENTITY' in rss.upper():
             raise ValueError('Unexpected XML declaration')
         root = ET.fromstring(rss)
